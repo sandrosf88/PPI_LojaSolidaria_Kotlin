@@ -61,13 +61,13 @@ class MeuViewModel(application: Application) :AndroidViewModel(application) {
         if ((loginLido == login) && (senhaLida == senha)) {
             loginOk = true
             mensagem = "Login com sucesso"
-            mensagem = " "
 
 
         } else {
             loginOk = false
             if (loginLido != login) {
                 mensagem = "Usuário incorreto"
+
             } else {
                 mensagem = "Senha incorreta"
             }
@@ -124,9 +124,6 @@ class MeuViewModel(application: Application) :AndroidViewModel(application) {
             listaRegistros = daoTransacao.listarPorData(data)
         }
     }
-
-    // edicoes: id do registro -> novo valor digitado (sempre positivo).
-    // Retorna false se a alteração deixaria o saldo do estoque negativo.
     fun salvarEdicoes(edicoes: Map<Int, String>): Boolean {
         val alterados = listaRegistros.mapNotNull { registro ->
             val novoValor = edicoes[registro.id]?.toIntOrNull() ?: return@mapNotNull null
