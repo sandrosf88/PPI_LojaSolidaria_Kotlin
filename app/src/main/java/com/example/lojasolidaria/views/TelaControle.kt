@@ -4,6 +4,7 @@ package com.example.lojasolidaria.views
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -122,7 +123,8 @@ fun TelaControle(
         Box(
             modifier = Modifier
                 .size(width = 150.dp, height = 50.dp)
-                .background(color = Color(0xFFBDA685)),
+                .background(color = Color(0xFFBDA685))
+                .border(width = 2.dp, color = Color.Black),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -138,6 +140,7 @@ fun TelaControle(
         ) {
             Button(
                 onClick = {visibilidadeAlertaC = true },
+                border = BorderStroke(2.dp, Color.Black),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFBDA685),
                     contentColor = Color.Black
@@ -311,6 +314,7 @@ fun TelaControle(
             Spacer(modifier = Modifier.width(10.dp))
             Button(
                 onClick = {visibilidadeAlertaR = true },
+                border = BorderStroke(2.dp, Color.Black),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFBDA685),
                     contentColor = Color.Black
@@ -436,6 +440,7 @@ fun TelaControle(
                     viewModel.carregarRegistros(dataSelecionada.toString())
                     visibilidadeLista = true
                 },
+                border = BorderStroke(2.dp, Color.Black),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFBDA685),
                     contentColor = Color.Black
@@ -531,7 +536,9 @@ fun TelaControle(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Text("ID", modifier = Modifier.width(45.dp), fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                            Text("Categoria", modifier = Modifier.weight(1f).padding(horizontal = 8.dp), fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center)
+                                            Text("Categoria", modifier = Modifier
+                                                .weight(1f)
+                                                .padding(horizontal = 8.dp), fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center)
                                             Text("Quantidade.", modifier = Modifier.width(96.dp), fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center)
                                         }
                                     }
@@ -735,8 +742,11 @@ fun TelaControle(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Button(
-                onClick = {navController . navigate ("TelaInicial")
-                }, colors = ButtonDefaults.buttonColors(
+                onClick = {
+                    navController.navigate("TelaInicial")
+                },
+                border = BorderStroke(2.dp, Color.Black),
+                colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFFBDA685),
                     contentColor = Color.Black
                 )

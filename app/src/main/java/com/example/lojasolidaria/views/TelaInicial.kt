@@ -3,6 +3,7 @@ package com.example.lojasolidaria.views
 
 import android.R.attr.top
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CheckboxDefaults.colors
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -25,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -63,8 +68,8 @@ fun TelaInicial(modifier: Modifier = Modifier,
                 painter = painterResource(R.drawable.logo),
                 contentDescription = "Logo Loja",
                 modifier = Modifier
-                    .width (300.dp)
-                    .padding(top=24.dp)
+                    .width(300.dp)
+                    .padding(top = 24.dp)
             )
         }
         Spacer(modifier = Modifier.height(30.dp))
@@ -75,10 +80,22 @@ fun TelaInicial(modifier: Modifier = Modifier,
                 fontSize = 25.sp
             )
             Spacer(modifier = Modifier.width(10.dp))
-            TextField(
+            OutlinedTextField(
                 value = viewModel.loginLido,
                 onValueChange = { viewModel.loginLido = it },
-                modifier = Modifier.width(150.dp)
+                modifier = Modifier
+                    .width(150.dp)
+                    .onFocusChanged { focusState ->
+                        if (focusState.isFocused) {
+                            viewModel.mensagem = ""
+                        }
+                    },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Color.Black,
+                    unfocusedBorderColor = Color.Black,
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White
+                )
             )
         }
         Spacer(modifier = Modifier.height(20.dp))
@@ -91,56 +108,71 @@ fun TelaInicial(modifier: Modifier = Modifier,
                 fontSize = 25.sp
             )
             Spacer(modifier = Modifier.width(10.dp))
-            TextField(
+            OutlinedTextField(
                 value = viewModel.senhaLida,
                 onValueChange = { viewModel.senhaLida = it },
                 visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                modifier = Modifier.width(150.dp)
+                modifier = Modifier
+                    .width(150.dp)
+                    .onFocusChanged { focusState ->
+                        if (focusState.isFocused) {
+                            viewModel.mensagem = ""
+                        }
+                    },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Color.Black,
+                    unfocusedBorderColor = Color.Black,
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White
+                )
             )
         }
-        Spacer(modifier = Modifier.height(30.dp))
-        Button(
-            onClick = {
-                if (viewModel.fazerLogin()) {
-                    Toast.makeText(
-                        contexto,
-                        "Login com sucesso",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    navController.navigate("TelaControle")
-                }
-            },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFBDA685),
-                contentColor = Color.Black
-            )
+            Spacer(modifier = Modifier.height(30.dp))
+            Button(
+                onClick = {
+                    if (viewModel.fazerLogin()) {
+                        Toast.makeText(
+                            contexto,
+                            "Login com sucesso",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        navController.navigate("TelaControle")
+                    }
+                },
+                border = BorderStroke(2.dp, Color.Black),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFBDA685),
+                    contentColor = Color.Black
+                )
 
 
-        ) {
+            ) {
+                Text(
+                    text = "Entrar",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp
+                )
+            }
             Text(
-                text = "Entrar",
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp
+                text = viewModel.mensagem,
+                color = Color.Red,
+                fontWeight = FontWeight.Bold
             )
         }
-        Text(
-            text = viewModel.mensagem,
-            color = Color.Red,
-            fontWeight = FontWeight.Bold
-        )
     }
-}
 
 
 
 
-@Preview(showBackground = true)
-@Composable
-fun TelaInicialPreview() {
-    val navController = rememberNavController()
-    val viewModel : MeuViewModel = viewModel()
-    LojaSolidariaTheme {
-        TelaInicial(navController=navController,
-            viewModel = viewModel)
+    @Preview(showBackground = true)
+    @Composable
+    fun TelaInicialPreview() {
+        val navController = rememberNavController()
+        val viewModel: MeuViewModel = viewModel()
+        LojaSolidariaTheme {
+            TelaInicial(
+                navController = navController,
+                viewModel = viewModel
+            )
+        }
     }
-}
