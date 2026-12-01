@@ -61,6 +61,7 @@ class MeuViewModel(application: Application) :AndroidViewModel(application) {
         if ((loginLido == login) && (senhaLida == senha)) {
             loginOk = true
             mensagem = "Login com sucesso"
+            mensagem = ""
 
 
         } else {
